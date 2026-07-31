@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cust_mar_camp"
+version = "1.0.2"
+
+dependencies = [
+    "pandas>=2.0.0",
+    "pyspark>=3.5.0"
+]
+
+[tool.setuptools.packages.find]
+include = ["extract*", "transformations*", "test*", "utils*"]

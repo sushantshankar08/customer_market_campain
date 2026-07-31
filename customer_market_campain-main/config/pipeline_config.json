@@ -1,0 +1,38 @@
+{
+  "pipeline": {
+    "app_name": "customer_market_campain",
+    "log_level": "INFO"
+  },
+  "data_generation": {
+    "num_customers": 1000,
+    "num_transactions_per_customer_min": 1,
+    "num_transactions_per_customer_max": 20,
+    "customer_file": "data/cust_profile.csv",
+    "date_range_start": "2023-01-01",
+    "date_range_end": "2024-12-31"
+  },
+  "api": {
+    "host": "127.0.0.1",
+    "port": 8000,
+    "base_url": "http://127.0.0.1:8000",
+    "page_size": 100
+  },
+  "extract": {
+    "customer_file": "data/cust_profile.csv"
+  },
+  "transformation": {
+    "n_clusters": 4,
+    "cluster_labels": {
+      "0": "High-Value Loyal",
+      "1": "Frequent Shoppers",
+      "2": "Occasional Buyers",
+      "3": "At-Risk / Low Engagement"
+    },
+    "missing_age_strategy": "median",
+    "missing_income_strategy": "median"
+  },
+  "loading": {
+    "db_path": "data/reporting.db",
+    "output_dir": "data/output"
+  }
+}
